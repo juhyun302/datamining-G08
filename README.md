@@ -8,7 +8,7 @@ SCE331 Data Mining 프로젝트 팀 G08. GH Archive의 GitHub 공개 활동 로�
 | --- | --- | --- |
 | 작성 예정 | 작성 예정 | Reservoir sampling, Bloom filter |
 | 작성 예정 | 작성 예정 | 작성 예정 |
-| 작성 예정 | 작성 예정 | 작성 예정 |
+| 안지훈 | 202126833 | AMS, Decaying Window |
 
 ## 사용 알고리즘
 
