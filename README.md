@@ -56,7 +56,7 @@ datamining-G08/
 
 ### 1. 준비 및 저장소 복제
 
-Git과 Python 3.10 이상을 설치한다. 비공개 저장소이므로 접근 권한이 있는 GitHub 계정으로 복제한다.
+Git과 Python 3.10 이상을 설치한다. 공개 저장소이므로 누구나 아래 명령으로 복제할 수 있다.
 
 ```text
 git clone https://github.com/juhyun302/datamining-G08.git
