@@ -1,0 +1,19 @@
+# GH Archive data is not redistributed here; download it (see README)
+data/raw/
+data/processed/
+*.json.gz
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# Local environments, editor state, and temporary files
+venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+~$*
+*.tmp
+Thumbs.db
+.DS_Store

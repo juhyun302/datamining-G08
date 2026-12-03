@@ -1,0 +1,4 @@
+# Verified on Windows / Python 3.10.7, 2026-12-03.
+# Original experiment author's environment must be documented separately.
+numpy==2.2.6
+matplotlib==3.10.3

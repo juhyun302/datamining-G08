@@ -1,0 +1,7 @@
+method,rank1_changes_before_case,distinct_rank1_repos_before_case
+cumulative count,3,2
+"decaying window, c=0.01",253,50
+"decaying window, c=0.003",129,13
+"decaying window, c=0.001",49,7
+"decaying window, c=0.0003",9,3
+"decaying window, c=0.0001",5,2

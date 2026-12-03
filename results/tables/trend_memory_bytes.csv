@@ -1,0 +1,6 @@
+c,window_events,sliding_max_distinct_repos,sliding_bytes,dw_pruned_peak_repos,dw_pruned_bytes,dw_exact_bytes,cumulative_bytes,note
+0.01,100,100,1200,855,10260,521892,347928,4B repo id per stored event; 8B id+count per window repo; 12B id+score per DW repo
+0.003,333,320,3892,991,11892,521892,347928,4B repo id per stored event; 8B id+count per window repo; 12B id+score per DW repo
+0.001,1000,894,11152,1367,16404,521892,347928,4B repo id per stored event; 8B id+count per window repo; 12B id+score per DW repo
+0.0003,3333,2641,34460,2659,31908,521892,347928,4B repo id per stored event; 8B id+count per window repo; 12B id+score per DW repo
+0.0001,10000,6698,93584,6044,72528,521892,347928,4B repo id per stored event; 8B id+count per window repo; 12B id+score per DW repo
