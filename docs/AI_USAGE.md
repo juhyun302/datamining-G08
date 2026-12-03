@@ -19,6 +19,13 @@
 - 검증: 기존 테스트 10개 통과. 제공된 36개 원본의 전처리 배열 7개를 재생성하여 값 일치를 확인했고 5개 실험의 핵심 수치를 대조함. 처리 속도·Python 객체 메모리 등 환경 의존 값은 완전 일치의 대상으로 취급하지 않음.
 - 저장소 구성에서 알고리즘 구현·제공 결과 CSV/PNG는 변경하지 않음. 재현과 별도로 decaying-window 메모리 계산·peak 측정 등 미해결 문제를 `SUBMISSION.md`에 기록함.
 
+## Reservoir sampling·Bloom filter 추가 검토
+
+- 도구/제공자: Codex / OpenAI. 알고리즘 검토·수정은 2026-12-03, 팀원 변경과의 통합·추가 검증은 2026-12-04에 수행함.
+- 영향 파일: `src/sampling.py`, `src/exp_sampling.py`, `tests/test_lecture_examples.py`, `run_all.py`, `results/figures/sampling_error_vs_k.png`.
+- 작업: Reservoir 포함 확률의 적용 구간과 정규근사 설명을 명확히 하고 그림 범례를 수정함. 강의의 Reservoir·Bloom 연습문제 정답을 확인하는 테스트 2개를 추가하고 전체 실행 절차에 연결함. Bloom 예제의 고정 해시 위치는 테스트에만 사용함.
+- 검증: 기존 10개와 새 예제 2개를 합한 총 12개 검사를 통과함. Reservoir 50회 재실행 결과 CSV 2개가 기존 파일과 일치함을 확인함. 알고리즘의 핵심 계산과 실험 설정·난수 seed는 변경하지 않았음.
+
 ## 제출 전 확인
 
 - [ ] 최초 작성자의 실제 기간·확인 가능한 모델·파일별 도움 범위 기록.

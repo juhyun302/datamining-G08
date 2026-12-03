@@ -2,8 +2,8 @@
 
 Before the main experiments we want a quick overview of the stream (event-type
 mix, share of bot events) without keeping every event. A reservoir of k events
-(Algorithm R) gives an unbiased estimate of any share; the error shrinks like
-1/sqrt(k) and does not depend on the stream length.
+(Algorithm R) gives an unbiased estimate of any share. When k is small relative
+to the stream length, its standard error scales approximately as 1/sqrt(k).
 
 Exact values come from the full 5.7M-event stream (the answer key).
 Baseline: "first k events" (what you get if you simply stop reading after k).
@@ -14,7 +14,8 @@ Measured per k (50 independent reservoirs, same random numbers reused across k)
   mean_abs_err_types : mean |share error| over all event types (percentage points)
   watch_abs_err      : |error| of the WatchEvent share (pp)
   bot_abs_err        : |error| of the bot-event share (pp)
-  theory_watch       : expected |error| for a simple random sample, sqrt(2/pi)*sqrt(p(1-p)/k)
+  theory_watch       : normal approximation to expected |error|,
+                       sqrt(2/pi)*sqrt(p(1-p)/k), omitting finite-population correction
 
 Outputs
   results/tables/sampling_sweep.csv, results/tables/sampling_types.csv
@@ -102,7 +103,7 @@ def main():
     fig, ax = plt.subplots(figsize=(5.2, 3.4))
     ks = np.array(KS, dtype=float)
     ax.plot(ks, [r["reservoir_watch_abs_err"] for r in rows], "o-", ms=3, label="reservoir (mean of 50)")
-    ax.plot(ks, [r["theory_watch"] for r in rows], "k:", lw=0.8, label=r"theory $\propto 1/\sqrt{k}$")
+    ax.plot(ks, [r["theory_watch"] for r in rows], "k:", lw=0.8, label=r"normal approx. $\propto 1/\sqrt{k}$")
     ax.plot(ks, [r["prefix_watch_abs_err"] for r in rows], "s--", ms=4, label="first k events (baseline)")
     ax.set_xscale("log")
     ax.set_yscale("log")

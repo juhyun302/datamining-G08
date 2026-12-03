@@ -11,6 +11,7 @@ STEPS = [
     ["src/preprocess.py"],
     ["tests/test_sketches.py"],
     ["tests/test_sampling.py"],
+    ["tests/test_lecture_examples.py"],
     ["src/exp_sampling.py"],
     ["src/exp_bloom.py"],
     ["src/exp_fm.py"],

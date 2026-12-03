@@ -2,8 +2,8 @@
 
 Lecture (DM_14 Stream Mining, sampling part): the first k items fill the
 reservoir; the n-th item (n > k) is kept with probability k/n and replaces one
-of the k stored items chosen uniformly. After n items every item has the same
-probability k/n of being in the reservoir.
+of the k stored items chosen uniformly. After n >= k items every occurrence has
+probability k/n of being in the reservoir; when n < k, all items are retained.
 
 Two versions that give the same sample when they use the same random numbers:
   ReservoirSampler     : item by item (what a real stream processor would do)
