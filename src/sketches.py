@@ -163,17 +163,6 @@ def bloom_seen_before_fast(first_idx_of_item, item_hash, m_bits, k, seed=0):
 # ----------------------------------------------------------------------------
 # Distinct counting: Flajolet-Martin
 # ----------------------------------------------------------------------------
-# For R = longest run of trailing zeros, E[R] ~ log2(n) + log2(1/(2*alpha)), with
-# alpha = 0.39701 from the LogLog analysis (Durand & Flajolet, 2003). So averaging
-# R (i.e. the geometric mean of the 2^R estimates) and multiplying by 2*alpha
-# gives an approximately unbiased estimate.
-GEO_CONST = 2 * 0.39701
-
-
-def geometric_estimate(R):
-    return GEO_CONST * 2.0 ** float(np.mean(R))
-
-
 def fm_combine(est, group_size):
     """Lecture rule for Flajolet-Martin: split the estimates into small groups,
     take the median of each group, then the average of those medians.
@@ -203,11 +192,8 @@ class FlajoletMartin:
             if r > self.R[j]:
                 self.R[j] = r
 
-    def estimate(self, method="lecture"):
-        """lecture: median inside each group, then average of the medians.
-        geometric: 0.794 * 2^(mean R), an extension that is not in the lecture."""
-        if method == "geometric":
-            return geometric_estimate(self.R)
+    def estimate(self):
+        """Lecture rule: median inside each group, then average of the medians."""
         return fm_combine([2.0 ** r for r in self.R], self.group_size)
 
 

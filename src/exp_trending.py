@@ -15,7 +15,7 @@ instructkr/claw-code during the day). When does each method put it at #1?
 Outputs
   results/tables/trend_detection.csv, results/tables/trend_pruning.csv,
   results/tables/trend_top10_snapshots.csv, results/tables/trend_rank_stability.csv,
-  results/tables/trend_cumulative_start.csv, results/tables/trend_hourly_stream.csv,
+  results/tables/trend_hourly_stream.csv,
   results/tables/trend_memory_bytes.csv, results/tables/trend_time_decay.csv
   results/figures/trend_scores.png, results/figures/trend_pruning.png
 """
@@ -23,7 +23,6 @@ import csv
 import math
 import os
 import sys
-import time
 
 import numpy as np
 
@@ -137,16 +136,14 @@ def main():
         # pruned DW (streaming class, lecture threshold 1/2)
         dw = sk.DecayingWindow(c=c, threshold=0.5, prune_every=1000)
         top_pr, sizes = [], []
-        t0 = time.perf_counter()
         for t_i, x in enumerate(items, 1):
             dw.add(int(x))
             if t_i % CHECK_EVERY == 0 or t_i == n:
                 tp = dw.top(1)
                 top_pr.append(tp[0][0] if tp else -1)
                 sizes.append(dw.memory_items())
-        rate = n / (time.perf_counter() - t0)
         summarize("decaying window, pruned (threshold 0.5)", c, top_pr,
-                  dict(memory_items=int(np.max(sizes)), memory_note=f"peak tracked repos; {rate:,.0f} events/s"))
+                  dict(memory_items=int(np.max(sizes)), memory_note="peak tracked repos"))
         pruned_peak[c] = int(np.max(sizes))
 
     with open(os.path.join(TAB, "trend_detection.csv"), "w", newline="") as f:
@@ -208,21 +205,6 @@ def main():
         rows.append(dict(method=method, rank1_changes_before_case=int(np.sum(before[1:] != before[:-1])),
                          distinct_rank1_repos_before_case=int(len(set(before.tolist())))))
     write_csv("trend_rank_stability.csv", rows)
-
-    # (b) cumulative count: detection lag vs. the hour counting starts
-    rows = []
-    for h0 in [0, 3, 6, 8, 9]:
-        start = int(np.searchsorted(ev_hour_float, h0))
-        cnt = np.zeros(n_items)
-        prev, lag = start, float("nan")
-        for t in checkpoints[checkpoints > start]:
-            np.add.at(cnt, items[prev:t], 1.0)
-            prev = t
-            if t > case_first and int(np.argmax(cnt)) == case:
-                lag = hour_at(t) - ev_hour_float[case_first]
-                break
-        rows.append(dict(count_start_hour_utc=s.hour_label(h0), detection_lag_hours=lag))
-    write_csv("trend_cumulative_start.csv", rows)
 
     # (c) hourly stream volume, case share, DW score (c = 0.001, last checkpoint of the hour)
     dw_case = curves["dw_0.001"]

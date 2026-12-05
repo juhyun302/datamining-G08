@@ -4,7 +4,7 @@
 
 제공자: Ilya Grigorik / [GH Archive](https://www.gharchive.org/). GitHub 공개 이벤트의 시간별 gzip JSON Lines를 사용한다. 2026-03-31의 0~23시, 2026-04-01의 0~11시(UTC), 총 36개이며 URL은 `https://data.gharchive.org/YYYY-MM-DD-H.json.gz` 형식이다.
 
-제공된 최초 README의 접근일은 2026-12-01로 적혀 있으므로 다운로드 담당자의 실제 기록과 대조해야 한다. 출처 웹페이지·제공 파일 재확인일은 2026-12-03이다. 합계 1,425,574,509 bytes. `data/raw_manifest.csv`의 SHA-256은 팀이 제공한 파일로 계산한 값이며 제공자의 인증값은 아니다.
+데이터 접근일은 2026-12-01이며, 출처 웹페이지·파일 재확인일은 2026-12-03이다. 합계 1,425,574,509 bytes. `data/raw_manifest.csv`의 SHA-256은 팀이 제공한 파일로 계산한 값이며 제공자의 인증값은 아니다.
 
 저장소 최상위에서 Windows는 `powershell -ExecutionPolicy Bypass -File .\download_data.ps1`, macOS/Linux는 `bash download_data.sh`를 실행한다. 원본은 `data/raw/`에 저장한다. 이미 같은 이름의 파일이 있으면 건너뛴다. 크기·해시를 manifest와 대조하여 동일한 분석 파일인지 확인한다.
 

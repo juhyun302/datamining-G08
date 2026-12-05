@@ -1,7 +1,6 @@
-method,memory_MB,errors,events_per_sec
-exact hash set (Python),69.855084,none,8088259.082225253
-"exact, ideal packed 64-bit keys (lower bound)",8.123024,none,nan
-"single-hash bit array (8 bits/actor, k=1)",1.015378,FPR 6.0010%,840640.3662176223
-"Bloom filter (8 bits/actor, k=6)",1.015378,FPR 0.3954%,159306.95949950226
-"Bloom filter (4 bits/actor, k=3)",0.507689,FPR 4.5746%,314787.95096477366
-"Bloom filter (16 bits/actor, k=11)",2.030756,FPR 0.0049%,89454.57577144231
+method,memory_MB,errors
+"exact, ideal packed 64-bit keys (lower bound)",8.123024,none
+"single-hash bit array (8 bits/actor, k=1)",1.015378,FPR 6.0010%
+"Bloom filter (8 bits/actor, k=6)",1.015378,FPR 0.3954%
+"Bloom filter (4 bits/actor, k=3)",0.507689,FPR 4.5746%
+"Bloom filter (16 bits/actor, k=11)",2.030756,FPR 0.0049%

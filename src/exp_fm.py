@@ -1,22 +1,17 @@
 """Experiment 2 - Flajolet-Martin: "how many different developers were active?"
 
-Tasks
-  (a) distinct actors in each of the 36 one-hour windows
-  (b) distinct actors who starred or forked the leaked-source mirror
-      instructkr/claw-code (formerly instructkr/claude-code)
+Task: distinct actors in each of the 36 one-hour windows.
 Exact baseline: a hash set per window. FM keeps one small integer per hash.
 
 Combination rules compared (H hash functions):
   lecture   : median of 2^R inside small groups, then average of the medians
   mean      : average of all 2^R
   median    : median of all 2^R
-  geometric : 0.794 * 2^(mean R), an extension that is not in the lecture
-              (log-space average, constant from the LogLog analysis)
 The lecture rule with GROUP hashes per group is the main result. The lecture does
 not fix the group size, so other sizes are reported in fm_group.csv.
 
 Outputs
-  results/tables/fm_sweep.csv, fm_group.csv, fm_hourly.csv, fm_case.csv
+  results/tables/fm_sweep.csv, fm_group.csv, fm_hourly.csv
   results/figures/fm_error_vs_hashes.png, fm_group_size.png, fm_hourly.png
 """
 import csv
@@ -41,7 +36,6 @@ def estimates(R, group):
         "lecture": sk.fm_combine(e, group),
         "mean": float(e.mean()),
         "median": float(np.median(e)),
-        "geometric": sk.geometric_estimate(R),
     }
 
 
@@ -64,7 +58,7 @@ def main():
     rows = []
     for H in HASH_COUNTS:
         g = min(GROUP, H)
-        errs = {k: [] for k in ("lecture", "mean", "median", "geometric")}
+        errs = {k: [] for k in ("lecture", "mean", "median")}
         for si in range(len(SEEDS)):
             for hr in range(n_hours):
                 est = estimates(R[si, hr, :H], g)
@@ -80,7 +74,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     for r in rows:
-        if r["combine"] in ("lecture", "median", "geometric"):
+        if r["combine"] in ("lecture", "median"):
             print(r)
 
     # group size of the lecture rule, H = 256
@@ -97,37 +91,17 @@ def main():
         w.writeheader()
         w.writerows(group_rows)
 
-    # hourly table for one setting (H=256): lecture rule, plus the geometric extension
-    hourly = {k: np.array([[estimates(R[si, hr, :H], GROUP)[k] for hr in range(n_hours)]
-                           for si in range(len(SEEDS))]) for k in ("lecture", "geometric")}
-    lec = hourly["lecture"]
+    # hourly table for one setting (H=256): lecture rule
+    lec = np.array([[estimates(R[si, hr, :H], GROUP)["lecture"] for hr in range(n_hours)]
+                    for si in range(len(SEEDS))])
     with open(os.path.join(TAB, "fm_hourly.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["hour_utc", "exact_distinct_actors", "fm_lecture_seed0", "fm_lecture_mean_over_seeds",
-                    "fm_lecture_min", "fm_lecture_max", "fm_geometric_seed0",
+                    "fm_lecture_min", "fm_lecture_max",
                     "exact_set_memory_bytes_lower_bound", "fm_memory_bytes"])
         for hr in range(n_hours):
             w.writerow([s.hour_label(hr), exact[hr], lec[0, hr], lec[:, hr].mean(), lec[:, hr].min(),
-                        lec[:, hr].max(), hourly["geometric"][0, hr], 8 * exact[hr], H])
-
-    # case study: distinct stargazers/forkers of the case repositories, H=256
-    names = s.repo_names()
-    W, F = s.type_code("WatchEvent"), s.type_code("ForkEvent")
-    case_rows = []
-    for repo in ["instructkr/claw-code", "anthropics/claude-code", "nirholas/claude-code"]:
-        rid = names.index(repo)
-        for label, mask in [("forkers", s.type == F), ("stargazers", s.type == W)]:
-            a = np.unique(s.actor[(s.repo == rid) & mask])
-            ests = [estimates(sk.fm_max_zeros_fast(s.actor_hash[a], H, seed=sd), GROUP) for sd in SEEDS]
-            v = [e["lecture"] for e in ests]
-            case_rows.append(dict(repo=repo, who=label, exact=len(a), fm_lecture_seed0=v[0],
-                                  fm_lecture_mean=np.mean(v), fm_lecture_min=np.min(v),
-                                  fm_lecture_max=np.max(v), fm_geometric_seed0=ests[0]["geometric"]))
-            print(case_rows[-1])
-    with open(os.path.join(TAB, "fm_case.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(case_rows[0]))
-        w.writeheader()
-        w.writerows(case_rows)
+                        lec[:, hr].max(), 8 * exact[hr], H])
 
     # figures
     plt = setup_plot()
