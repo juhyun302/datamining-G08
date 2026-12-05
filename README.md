@@ -6,9 +6,9 @@ SCE331 Data Mining 프로젝트 팀 G08. GH Archive의 GitHub 공개 활동 로�
 
 | 이름 | 학번 | 담당 |
 | --- | --- | --- |
-| 이주현 | 202126924 | Reservoir sampling, Bloom filter |
-| 김성범 | 202126870 | 데이터 수집, Flajolet-Martin, 보고서 검수 |
-| 안지훈 | 202126833 | AMS, Decaying Window |
+| 이주현 | 202126924 | Reservoir sampling, Bloom filter의 이론/구현 및 검증 결과 검토, PPT/대본 초안 작성 |
+| 김성범 | 202126870 | 데이터 수집, Flajolet-Martin 이론, 구현, 검증 결과 검토, 보고서 검수, PPT/대본 검토 및 수정 |
+| 안지훈 | 202126833 | AMS, Decaying Window의 이론 및 검증 결과 검토, 발표영상 제작 |
 
 ## 사용 알고리즘
 
